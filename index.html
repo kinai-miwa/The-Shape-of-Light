@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Shape of Light | Miwa KINAI</title>
+  <meta name="description" content="The Shape of Light — Miwa KINAI, Information Design, Kyushu University, 2026.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <p class="author">Miwa KINAI / 2026<br>Student No. 1DS25315Y</p>
+    <h1 class="site-title">The Shape of <span class="light">Light<img class="scribble" src="svg/scribble01.svg" alt=""></span></h1>
+    <nav class="toc" aria-label="Page sections">
+      <a href="#distance">DISTANCE</a>
+      <a href="#a-little-love">A LITTLE LOVE</a>
+      <a href="#vanity">VANITY</a>
+      <a href="#my-shape-of-light">My Shape of Light</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero : DISTANCE ===== -->
+    <section class="hero" id="distance" aria-labelledby="hero-title">
+      <div class="hero-circle">
+        <img class="hero-photo" src="images/hero-glass.jpg" alt="Light passing through a wall of frosted glass blocks">
+        <img class="hero-scribble" src="svg/scribble02.svg" alt="">
+        <h2 class="hero-title" id="hero-title" aria-label="Distance">D<span aria-hidden="true">i</span>ST4NCΞ</h2>
+      </div>
+      <p class="hero-caption">Growing distant, slowly blurring until the outlines fade away.</p>
+    </section>
+
+    <!-- ===== Photo grid ===== -->
+    <section class="grid" id="a-little-love" aria-label="Shadows made with hands">
+      <figure class="cell cell-focus">
+        <img src="images/out-of-focus.jpg" alt="Hands forming a star, with a star-shaped shadow on the floor">
+        <figcaption class="frame frame-focus">
+          <svg class="draw draw-focus" viewBox="0 0 100 100" aria-hidden="true">
+            <path pathLength="100" stroke-width="0.92" d="M0.46 0.46 H99.54 V99.54 H0.46 Z"/>
+          </svg>
+          <span class="frame-text">IT’S OUT OF<br>FOCUS... !</span>
+          <svg class="hatch" viewBox="0 0 16 72" aria-hidden="true">
+            <g stroke="#fff" stroke-width="1" stroke-linecap="butt">
+              <line x1="1" y1="6" x2="15" y2="1"/><line x1="1" y1="13" x2="15" y2="8"/>
+              <line x1="1" y1="20" x2="15" y2="15"/><line x1="1" y1="27" x2="15" y2="22"/>
+              <line x1="1" y1="34" x2="15" y2="29"/><line x1="1" y1="41" x2="15" y2="36"/>
+              <line x1="1" y1="48" x2="15" y2="43"/><line x1="1" y1="55" x2="15" y2="50"/>
+              <line x1="1" y1="62" x2="15" y2="57"/><line x1="1" y1="69" x2="15" y2="64"/>
+            </g>
+          </svg>
+        </figcaption>
+      </figure>
+
+      <div class="grid-right">
+        <figure class="cell cell-love">
+          <img src="images/little-love.jpg" alt="Two hands and the heart-shaped shadow they make">
+          <figcaption>
+            <span class="love-title">A LITTLE LOVE</span>
+            <span class="love-frame" aria-hidden="true">
+              <svg class="draw draw-love" viewBox="0 0 100 100">
+                <path pathLength="100" stroke-width="1.4" d="M99.3 99.3 H0.7 V0.7 H99.3 Z"/>
+              </svg>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div class="grid-bottom">
+          <p class="orange-box">Something born<br>from us,<br>yet different<br>from us.</p>
+          <figure class="cell cell-arrow">
+            <img src="images/shadow-hand.jpg" alt="A hand-shaped shadow on the floor">
+            <figcaption>&gt;&gt;&gt;&gt;&gt;</figcaption>
+            <span class="arrow-frame" aria-hidden="true">
+              <svg class="draw draw-arrow" viewBox="0 0 100 100">
+                <path pathLength="100" stroke-width="2" d="M1 99 V1 H99 V99 Z"/>
+              </svg>
+            </span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Vanity ===== -->
+    <section class="vanity" id="vanity" aria-labelledby="vanity-title">
+      <div class="vanity-head">
+        <h2 id="vanity-title">VANITY</h2>
+        <p>My silhouette is<br>who I truly am.</p>
+      </div>
+
+      <div class="star-wrap">
+      <div class="star" id="star">
+        <img class="star-img" src="svg/vanity02.svg" alt="Silhouette of a person standing against a bright window, shown closer" data-slide="0">
+        <img class="star-img is-active" src="svg/vanity01.svg" alt="Silhouette of a person standing against a bright window" data-slide="1">
+        <img class="star-img" src="svg/vanity03.svg" alt="Silhouette of a person standing against a bright window, another crop" data-slide="2">
+      </div>
+
+      <img class="flower flower-1" src="svg/flower01.svg" alt="">
+      <img class="flower flower-2" src="svg/flower02.svg" alt="">
+      </div>
+
+      <div class="vanity-quote">
+        <span class="wave" aria-hidden="true"></span>
+        <p>I live with myself<br>every day,<br>so why shouldn’t<br>I love myself first?</p>
+      </div>
+
+      <div class="dots" role="group" aria-label="Choose an image">
+        <button type="button" class="dot" aria-label="Image 1" data-go="0"></button>
+        <button type="button" class="dot is-active" aria-label="Image 2" aria-current="true" data-go="1"></button>
+        <button type="button" class="dot" aria-label="Image 3" data-go="2"></button>
+      </div>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section class="gallery" id="my-shape-of-light" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">My Shape of Light</h2>
+      <div class="gallery-row">
+        <figure>
+          <img class="pos-ears" src="images/shadow-ears.jpg" alt="A shadow with a pair of cat-like ears on the asphalt">
+          <figcaption>
+            <strong>A little transformation with borrowed ears!</strong>
+            <span>Sometimes, all it takes is a pair of borrowed ears to become someone else.<br>
+            I wonder what it feels like to see the world from a different perspective.<br>
+            A little change can make an ordinary moment more fun!</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img class="pos-leaves" src="images/shadow-leaves.jpg" alt="A shadow holding a cup, among dappled light and leaf shadows">
+          <figcaption>
+            <strong>Dappled Light, Perfect Moment</strong>
+            <span>Sunlight filters through the leaves,<br>
+            creating beautiful patterns of light and shadow.<br>
+            Sometimes, the best photos happen unexpectedly.<br>
+            A perfect shot in an ordinary moment!</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img class="pos-grass" src="images/shadow-grass.jpg" alt="A small shadow on the road beside tall grass">
+          <figcaption>
+            <strong>Growing with the Grass</strong>
+            <span>Growing alongside the grass, reaching a little higher toward the sunlight.<br>
+            Even the smallest things seem to grow at their own pace.<br>
+            Maybe I can grow a little, too.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <img class="footer-photo" src="images/footer-sunset.jpg" alt="" aria-hidden="true">
+    <div class="footer-inner">
+      <h2>The Shape of Light</h2>
+      <p class="footer-text">Light gives shape to us, and we live as the forms it creates.<br>
+        We change with distance. Sometimes, we come together to form a single shape; other times, we transform into something entirely different.<br>
+        The selves revealed by light are who we truly are — selves worthy of love.<br>
+        Let us embrace and capture who we are, as shaped by light.<br>
+        Someday, these moments will become crystals of light.</p>
+
+      <p class="footer-name">Miwa KINAI</p>
+      <p class="footer-meta meta-1">STUDENT NO. 1DS25315Y<br>MEDIA DESIGN COURSE<br>KYUSHU UNIVERSITY</p>
+      <p class="footer-meta meta-2">2026 FALL SEMESTER<br>MONDAY / PERIOD 2–3<br>INFORMATION DESIGN<br>(Media Communication Theory)</p>
+      <p class="footer-copy">2026 MIWA KINAI</p>
+      <a class="to-top" href="#top">BACK TO TOP</a>
+
+      <p class="thanks" aria-label="Thank you">TH4NK Y<span aria-hidden="true">o</span>U<img src="svg/scribble03.svg" alt=""></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

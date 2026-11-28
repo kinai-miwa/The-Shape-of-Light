@@ -1,0 +1,438 @@
+/* ==========================================================
+   The Shape of Light — Miwa KINAI
+   Design reference width: 1024px (positions are expressed as
+   percentages of that width so the layout scales smoothly).
+   ========================================================== */
+
+/* ---------- Fonts (bundled, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Crimson Text";
+  src: url("../fonts/CrimsonText-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("../fonts/CrimsonText-SemiBold.ttf") format("truetype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("../fonts/CrimsonText-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("../fonts/CrimsonText-Italic.ttf") format("truetype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Text";
+  src: url("../fonts/CrimsonText-BoldItalic.ttf") format("truetype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3.ttf") format("truetype");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --orange: #fc5f2e;
+  --ink: #000;
+  --paper: #fff;
+  --serif: "Crimson Text", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --sans: "Source Sans 3", "Hiragino Sans", "Yu Gothic", "Helvetica Neue", Arial, sans-serif;
+  --page: 1024px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+h1, h2, p, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.site-header, main > section { max-width: var(--page); margin-inline: auto; position: relative; }
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.site-header { height: 180px; }
+.author {
+  position: absolute; left: 11.6%; top: 46px;
+  font-size: 11.5px; line-height: 15px; font-weight: 300; color: #222;
+}
+.toc {
+  position: absolute; right: 11.6%; top: 46px;
+  display: flex; flex-direction: column; align-items: flex-end;
+  font-size: 11.5px; line-height: 15px; font-weight: 300; color: #222;
+}
+.toc a { text-decoration: none; transition: color .25s; }
+.toc a:hover, .toc a:focus-visible { color: var(--orange); }
+.hero, .grid, .vanity, .gallery { scroll-margin-top: 40px; }
+
+.site-title {
+  padding-top: 50px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 22px; line-height: 30px; font-weight: 700;
+  letter-spacing: .16em; word-spacing: .12em;
+}
+.site-title .light { position: relative; display: inline-block; isolation: isolate; }
+.site-title .scribble {
+  position: absolute; left: -3px; top: -17px; width: 81px; max-width: none;
+  pointer-events: none; z-index: -1;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.hero { text-align: center; }
+.hero-circle {
+  position: relative;
+  width: 40.04%; aspect-ratio: 1;
+  margin-inline: auto;
+}
+.hero-photo {
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: 50%;
+}
+.hero-scribble {
+  position: absolute; left: -38.8%; top: 20%;
+  width: 162.5%; max-width: none; pointer-events: none;
+}
+.hero-title {
+  position: absolute; left: 50%; top: 48.3%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif); font-weight: 700;
+  font-size: 54px; line-height: 1; letter-spacing: .03em;
+  font-feature-settings: "onum" 1;
+  color: #fff; white-space: nowrap;
+  text-shadow: 0 0 14px rgba(0, 0, 0, .25);
+}
+.hero-caption { margin-top: 45px; font-size: 17px; line-height: 1.4; }
+
+/* ==========================================================
+   Photo grid
+   ========================================================== */
+.grid {
+  width: 78.125%;
+  margin: 110px auto 0;
+  display: grid;
+  grid-template-columns: 321fr 452fr;
+  gap: 27px;
+}
+.cell { position: relative; overflow: hidden; background: #666; }
+.cell img { width: 100%; height: 100%; object-fit: cover; }
+
+.cell-focus { overflow: visible; background: none; }
+.cell-focus > img { position: absolute; inset: 0; }
+.frame-focus {
+  position: absolute; left: 14.02%; top: 50.5%;
+  width: 67.6%; aspect-ratio: 1;
+  display: grid; place-items: center;
+  padding-top: 13px;
+  color: #fff; text-align: center;
+}
+.frame-text {
+  /* same typeface and size as the orange "Something born from us" box */
+  font-family: var(--sans); font-weight: 400;
+  font-size: 19px; line-height: 23px;
+}
+.hatch {
+  position: absolute; right: -11px; top: 57%;
+  width: 16px; height: auto;
+}
+
+.grid-right { display: grid; gap: 27px; align-content: start; }
+
+.cell-love { aspect-ratio: 452 / 297; }
+.cell-love figcaption { position: absolute; inset: 0; color: #fff; }
+.love-title {
+  position: absolute; left: 6%; top: 15.5%;
+  width: 39.2%; padding-bottom: 12px;
+  border-bottom: 1px solid #fff;
+  font-family: var(--serif); font-weight: 600;
+  font-size: 24.5px; line-height: 1.1; letter-spacing: .03em; white-space: nowrap;
+}
+.love-frame {
+  position: absolute; left: 51.3%; top: 16.5%;
+  width: 31.6%; aspect-ratio: 1;
+}
+
+.grid-bottom { display: grid; grid-template-columns: 136fr 290fr; gap: 26px; }
+.orange-box {
+  background: var(--orange); color: #fff;
+  text-align: right; padding: 1px 3px 0 0;
+  font-size: 19px; line-height: 23px;
+}
+.cell-arrow { aspect-ratio: 290 / 157; }
+.arrow-frame {
+  position: absolute; left: 55%; top: 16%;
+  width: 34.5%; aspect-ratio: 1;
+}
+.cell-arrow figcaption {
+  position: absolute; left: 13px; top: 36%;
+  color: #fff; font-size: 20px; letter-spacing: .1em;
+}
+
+/* ==========================================================
+   Vanity
+   ========================================================== */
+.vanity {
+  margin-top: 131px;
+  aspect-ratio: 1024 / 500;
+}
+.vanity-head {
+  position: absolute; left: 9.18%; top: 31.4%; width: 30.27%;
+  text-align: center;
+}
+.vanity-head h2 {
+  font-family: var(--serif); font-weight: 700;
+  font-size: 42px; line-height: 1; letter-spacing: .02em;
+}
+.vanity-head p { margin-top: 10px; font-size: 18px; line-height: 20px; }
+
+.star-wrap { display: contents; }
+.star {
+  position: absolute; left: 37.89%; top: 3.2%;
+  width: 24.3%; aspect-ratio: 248.83 / 382.85;
+}
+.star-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity .6s ease;
+}
+.star-img.is-active { opacity: 1; }
+
+.flower { position: absolute; max-width: none; }
+.flower-1 { left: 63%;   top: 6.6%;  width: 7.03%; }
+.flower-2 { left: 71.4%; top: 13.6%; width: 12.2%; }
+
+.vanity-quote {
+  position: absolute; left: 62.4%; top: 56.6%; width: 22.85%;
+  text-align: center;
+}
+.wave {
+  display: block; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10' viewBox='0 0 18 10'%3E%3Cpath d='M0 5Q4.5 0 9 5T18 5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center;
+}
+.vanity-quote p {
+  margin-top: 14px;
+  font-family: var(--serif); font-size: 22px; line-height: 24px; letter-spacing: .03em;
+}
+
+.dots {
+  position: absolute; left: 50%; top: 93.4%;
+  transform: translate(-50%, -50%);
+  display: flex; gap: 17px; align-items: center;
+}
+.dot {
+  width: 11px; height: 11px; padding: 0;
+  border: 1.3px solid var(--orange); border-radius: 50%;
+  background: transparent; cursor: pointer;
+  transition: background .3s, box-shadow .3s;
+}
+.dot:hover { background: rgba(252, 95, 46, .25); }
+.dot.is-active {
+  background: var(--orange);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--orange);
+}
+
+/* ==========================================================
+   Gallery
+   ========================================================== */
+.gallery { margin-top: 105px; padding-bottom: 68px; }
+.gallery h2 {
+  text-align: center; color: var(--orange);
+  font-family: var(--sans); font-weight: 400;
+  font-size: 20px; line-height: 1.2; letter-spacing: .14em; word-spacing: .1em;
+}
+.gallery-row {
+  width: 78.125%; margin: 27px auto 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+}
+.gallery-row img {
+  width: 100%; aspect-ratio: 248 / 135; object-fit: cover; background: #888;
+}
+.pos-ears   { object-position: 50% 12%; }
+.pos-leaves { object-position: 50% 63%; }
+.pos-grass  { object-position: 50% 36%; }
+.gallery figcaption { margin-top: 18px; text-align: center; }
+.gallery figcaption strong,
+.gallery figcaption span {
+  /* keep each line unbroken like the layout; centre it even if it is wider than the photo */
+  width: max-content; margin-inline: 50%; transform: translateX(-50%);
+}
+.gallery figcaption strong {
+  display: block; font-weight: 400; font-size: 13.5px; line-height: 1.35; white-space: nowrap;
+}
+.gallery figcaption span {
+  display: block; margin-top: 6px;
+  font-weight: 300; font-size: 10.5px; line-height: 1.55; color: #333; white-space: nowrap;
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.site-footer { position: relative; color: #fff; background: #3a2f2a; }
+.footer-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  object-position: 50% 40%;
+}
+.footer-inner {
+  position: relative; max-width: var(--page); margin-inline: auto;
+  aspect-ratio: 1024 / 618;
+  text-shadow: 0 0 8px rgba(0, 0, 0, .28);
+}
+.footer-inner > * { position: absolute; left: 13.77%; }
+
+.footer-inner h2 {
+  top: 8.1%;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 23px; line-height: 1.2; letter-spacing: .12em; word-spacing: .1em;
+}
+.footer-text { top: 16.6%; font-size: 11.6px; line-height: 16px; font-weight: 400; white-space: nowrap; }
+.footer-name { top: 33.4%; font-size: 19px; font-weight: 700; line-height: 1.2; }
+.footer-meta { font-size: 11.5px; line-height: 18.5px; font-weight: 400; letter-spacing: .02em; }
+.meta-1 { top: 42.2%; }
+.meta-2 { top: 53.8%; }
+.footer-copy { left: 14.8%; top: 70.9%; font-size: 11px; font-weight: 300; letter-spacing: .02em; }
+.to-top {
+  top: 85.6%; font-size: 17px; font-weight: 300; line-height: 1.3;
+  text-decoration: none; border-bottom: 1px solid #fff; letter-spacing: .01em;
+}
+.to-top:hover { opacity: .75; }
+
+.thanks {
+  left: 65.6%; top: 73.6%;
+  font-family: var(--serif); font-style: italic; font-weight: 600;
+  font-size: 40px; line-height: 1.1; letter-spacing: .02em;
+  font-feature-settings: "onum" 1;
+  white-space: nowrap; isolation: isolate;
+}
+.thanks img {
+  position: absolute; left: -87px; top: 22px; width: 307px; max-width: none;
+  pointer-events: none; z-index: -1;
+}
+
+/* ==========================================================
+   Tablet / Mobile (stacked layout)
+   ========================================================== */
+/* ==========================================================
+   Animations
+   ========================================================== */
+/* 1) Orange frames: a single line draws the square, holds, then erases
+      itself in the same direction, and repeats. */
+.draw {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  pointer-events: none;
+}
+.draw path {
+  fill: none; stroke: var(--orange); stroke-linecap: square; stroke-linejoin: miter;
+  stroke-dasharray: 100 100; stroke-dashoffset: 100;
+  animation: draw-frame 7s ease-in-out infinite;
+}
+.draw-focus path { animation-delay: 0s; }          /* starts at the top-left, runs clockwise */
+.draw-love path  { animation-delay: -3.2s; animation-duration: 8.5s; } /* starts at the bottom-right, runs clockwise */
+.draw-arrow path { animation-delay: -5.4s; animation-duration: 7.7s; } /* starts at the bottom-left, runs clockwise */
+@keyframes draw-frame {
+  0%   { stroke-dashoffset: 100; }
+  35%  { stroke-dashoffset: 0; }
+  60%  { stroke-dashoffset: 0; }
+  95%  { stroke-dashoffset: -100; }
+  100% { stroke-dashoffset: -100; }
+}
+
+/* 2) Flowers keep turning, each at its own speed. */
+.flower { transform-origin: 50% 50%; animation: spin 14s linear infinite; }
+.flower-2 { animation-duration: 26s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .draw path { animation: none; stroke-dashoffset: 0; }
+  .flower { animation: none; }
+}
+
+@media (max-width: 859px) {
+  .site-header { height: auto; padding: 28px 6% 42px; }
+  .author { position: static; font-size: 11px; }
+  .toc {
+    position: static; flex-direction: row; justify-content: center; flex-wrap: wrap;
+    gap: 4px 20px; margin-top: 18px; font-size: 11.5px;
+  }
+  .site-title { padding-top: 22px; font-size: 19px; }
+  .site-title .scribble { width: 68px; top: -14px; }
+
+  .hero-circle { width: 76%; }
+  .hero-scribble { left: -14%; width: 126%; top: 24%; }
+  .hero-title { font-size: clamp(28px, 9vw, 46px); }
+  .hero-caption { margin: 36px 8% 0; font-size: 15px; }
+
+  .grid { width: 88%; margin-top: 70px; grid-template-columns: 1fr; gap: 14px; }
+  .cell-focus { aspect-ratio: 321 / 481; }
+  .grid-right { gap: 14px; }
+  .grid-bottom { gap: 14px; }
+  .frame-text { font-size: 14px; line-height: 20px; }
+  .love-title { font-size: 17px; padding-bottom: 8px; }
+  .orange-box { font-size: 14px; line-height: 20px; padding-top: 7px; }
+  .cell-arrow figcaption { font-size: 14px; }
+
+  /* Vanity: heading → star (with flowers) → quote */
+  .vanity {
+    aspect-ratio: auto; margin-top: 80px;
+    display: grid; justify-items: center; row-gap: 22px;
+    padding-bottom: 8px;
+  }
+  .vanity > * { position: static; }
+  .vanity-head { width: auto; order: 1; }
+  .vanity-head h2 { font-size: 34px; }
+  .star-wrap { display: block; order: 2; position: relative; width: 92%; max-width: 420px; aspect-ratio: 469 / 383; }
+  .star { left: 0; top: 0; width: 53.1%; }
+  .flower { position: absolute; }
+  .flower-1 { left: 54.8%; top: 4.4%; width: 15.4%; }
+  .flower-2 { left: 73.1%; top: 13.6%; width: 26.6%; }
+  .vanity-quote { order: 3; width: 70%; max-width: 280px; }
+  .vanity-quote p { font-size: 18px; }
+  .dots { order: 4; transform: none; margin-top: 4px; }
+
+  .gallery { margin-top: 70px; padding-bottom: 64px; }
+  .gallery-row { width: 88%; grid-template-columns: 1fr; gap: 34px; }
+  .gallery-row { grid-template-columns: 1fr; }
+  .gallery figcaption strong, .gallery figcaption span {
+    width: auto; margin-inline: 0; transform: none; white-space: normal;
+  }
+  .gallery figcaption span { font-size: 12.5px; }
+
+  .site-footer::before {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.42));
+  }
+  .footer-inner {
+    aspect-ratio: auto; padding: 56px 8% 52px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .footer-inner > * { position: static; left: auto; }
+  .footer-inner h2 { font-size: 21px; }
+  .footer-text { margin-top: 12px; white-space: normal; font-size: 13px; line-height: 1.6; }
+  .footer-name { margin-top: 30px; }
+  .footer-meta { margin-top: 12px; }
+  .footer-copy { margin-top: 18px; }
+  .to-top { align-self: flex-start; margin-top: 22px; }
+  .thanks { align-self: flex-end; margin: 34px 4% 0 0; font-size: 34px; position: relative; }
+  .thanks img { width: 250px; left: -62px; top: 16px; position: absolute; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .star-img, .dot { transition: none; }
+}
